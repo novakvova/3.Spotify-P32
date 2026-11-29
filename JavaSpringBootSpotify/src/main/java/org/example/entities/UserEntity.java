@@ -54,6 +54,13 @@ public class UserEntity implements UserDetails {
     @Column(name = "reset_password_token")
     private String resetPasswordToken;
 
+    /**
+     * Стабільний ідентифікатор користувача в Google (claim {@code sub}).
+     * {@code null} означає, що акаунт ще не прив'язаний до Google.
+     */
+    @Column(name = "google_id", unique = true, length = 255)
+    private String googleId;
+
     @Column(name = "premium_until")
     private Instant premiumUntil;
 

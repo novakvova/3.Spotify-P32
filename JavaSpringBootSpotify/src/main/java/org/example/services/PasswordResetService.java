@@ -4,15 +4,12 @@ import lombok.RequiredArgsConstructor;
 import org.example.entities.UserEntity;
 import org.example.exceptions.AuthException;
 import org.example.repositories.IUserRepository;
+import org.example.utils.TokenHash;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.HexFormat;
 import java.util.Locale;
 
 /**
@@ -62,7 +59,7 @@ public class PasswordResetService {
         String resetToken = jwtUtil.generatePasswordResetToken(user.getEmail());
 
         // новий токен робить попереднє посилання недійсним
-        user.setResetPasswordToken(sha256(resetToken));
+        user.setResetPasswordToken(TokenHash.sha256Hex(resetToken));
         userRepository.save(user);
 
         String link = buildResetLink(resetToken);
@@ -83,7 +80,7 @@ public class PasswordResetService {
                 .orElseThrow(AuthException::invalidResetToken);
 
         String expectedHash = user.getResetPasswordToken();
-        if (expectedHash == null || !constantTimeEquals(expectedHash, sha256(resetToken))) {
+        if (expectedHash == null || !TokenHash.constantTimeEquals(expectedHash, TokenHash.sha256Hex(resetToken))) {
             throw AuthException.invalidResetToken();
         }
 
@@ -110,21 +107,5 @@ public class PasswordResetService {
 
     private String normalize(String email) {
         return email == null ? "" : email.trim().toLowerCase(Locale.ROOT);
-    }
-
-    private static String sha256(String value) {
-        try {
-            byte[] hash = MessageDigest.getInstance("SHA-256")
-                    .digest(value.getBytes(StandardCharsets.UTF_8));
-            return HexFormat.of().formatHex(hash);
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException("SHA-256 недоступний", e);
-        }
-    }
-
-    private static boolean constantTimeEquals(String left, String right) {
-        return MessageDigest.isEqual(
-                left.getBytes(StandardCharsets.UTF_8),
-                right.getBytes(StandardCharsets.UTF_8));
     }
 }

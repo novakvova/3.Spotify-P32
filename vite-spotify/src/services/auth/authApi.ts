@@ -4,10 +4,12 @@ import type {
     IAuthResponse,
     IEmailCheckResponse,
     IForgotPasswordResponse,
+    IGoogleRegistrationPreview,
     ILoginStartResponse,
     IRegisterRequest,
     IResetPasswordResponse,
 } from '../../types/IAuthResponse'
+import type { Gender } from '../../types/IUser'
 import type { IProfile } from '../../types/IProfile.ts'
 
 export const authApi = createApi({
@@ -50,6 +52,36 @@ export const authApi = createApi({
         loginWithPassword: builder.mutation<IAuthResponse, { email: string; password: string }>({
             query: (body) => ({
                 url: '/api/auth/login/password',
+                method: 'POST',
+                body,
+            }),
+        }),
+
+        googleExchange: builder.mutation<IAuthResponse, { code: string }>({
+            query: (body) => ({
+                url: '/api/auth/oauth/google/exchange',
+                method: 'POST',
+                body,
+            }),
+        }),
+
+        googleRegistrationPreview: builder.mutation<
+            IGoogleRegistrationPreview,
+            { code: string }
+        >({
+            query: (body) => ({
+                url: '/api/auth/oauth/google/registration/preview',
+                method: 'POST',
+                body,
+            }),
+        }),
+
+        completeGoogleRegistration: builder.mutation<
+            IAuthResponse,
+            { code: string; fullName: string; birthDate: string; gender: Gender }
+        >({
+            query: (body) => ({
+                url: '/api/auth/oauth/google/complete',
                 method: 'POST',
                 body,
             }),
@@ -104,6 +136,9 @@ export const {
     useLoginEmailMutation,
     useLoginWithCodeMutation,
     useLoginWithPasswordMutation,
+    useGoogleExchangeMutation,
+    useGoogleRegistrationPreviewMutation,
+    useCompleteGoogleRegistrationMutation,
     useForgotPasswordMutation,
     useResetPasswordMutation,
     useLoginMutation,

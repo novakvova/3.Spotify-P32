@@ -13,10 +13,15 @@ import org.example.exceptions.AuthException;
 import org.example.services.LoginService;
 import org.example.services.PasswordResetService;
 import org.example.services.RegistrationService;
+import org.example.services.oauth.OAuthAccountService;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.web.bind.annotation.*;
+
+import java.net.URI;
 
 @Slf4j
 @RestController
@@ -29,12 +34,17 @@ public class AuthController {
     private final RegistrationService registrationService;
     private final LoginService loginService;
     private final PasswordResetService passwordResetService;
+    private final OAuthAccountService oAuthAccountService;
+    private final ObjectProvider<ClientRegistrationRepository> clientRegistrationRepositoryProvider;
 
     @Value("${app.dev.expose-code:false}")
     private boolean exposeCode;
 
     @Value("${app.dev.expose-reset-link:false}")
     private boolean exposeResetLink;
+
+    @Value("${app.oauth2.backend-base-url:http://localhost:8434}")
+    private String backendBaseUrl;
 
     @Operation(
             summary = "Перевірити доступність email",
@@ -138,5 +148,75 @@ public class AuthController {
         passwordResetService.resetPassword(request.resetToken(), request.newPassword());
         return ResponseEntity.ok(new ResetPasswordResponse(
                 "Пароль успішно змінено. Увійдіть із новим паролем."));
+    }
+
+    @Operation(
+            summary = "Почати вхід через Google",
+            description = """
+                    Перенаправляє браузер на authorization endpoint Google (OAuth 2.0 + PKCE).
+                    Після підтвердження Google повертає користувача на фронтенд із короткоживучим
+                    одноразовим кодом, який не є JWT.""")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "302", description = "Редірект на Google"),
+            @ApiResponse(responseCode = "503", description = "Google-вхід не налаштований (OAUTH_DISABLED)")
+    })
+    @GetMapping("/oauth/google/start")
+    public ResponseEntity<Void> googleStart() {
+        if (clientRegistrationRepositoryProvider.getIfAvailable() == null) {
+            throw AuthException.oauthDisabled();
+        }
+        return ResponseEntity.status(HttpStatus.FOUND)
+                .location(URI.create(resolveBackendBaseUrl() + "/oauth2/authorization/google"))
+                .build();
+    }
+
+    @Operation(
+            summary = "Обміняти одноразовий код Google на JWT",
+            description = "Код одноразовий, живе 2 хвилини і не дає доступу до API до обміну.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Успішний вхід"),
+            @ApiResponse(responseCode = "400", description = "Код недійсний або прострочений (OAUTH_CODE_INVALID)")
+    })
+    @PostMapping("/oauth/google/exchange")
+    public ResponseEntity<AuthResponse> googleExchange(@Valid @RequestBody GoogleCodeRequest request) {
+        return ResponseEntity.ok(oAuthAccountService.exchangeLoginCode(request.code()));
+    }
+
+    @Operation(
+            summary = "Дані Google-профілю для сторінки \"Розкажіть про себе\"",
+            description = "Повертає email, ім'я та аватар із Google для попереднього заповнення форми.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Дані профілю"),
+            @ApiResponse(responseCode = "400", description = "Код недійсний або прострочений (OAUTH_CODE_INVALID)")
+    })
+    @PostMapping("/oauth/google/registration/preview")
+    public ResponseEntity<GoogleRegistrationPreview> googleRegistrationPreview(
+            @Valid @RequestBody GoogleCodeRequest request) {
+        return ResponseEntity.ok(oAuthAccountService.previewRegistration(request.code()));
+    }
+
+    @Operation(
+            summary = "Завершити реєстрацію Google-користувача",
+            description = """
+                    Приймає дані зі сторінки \"Розкажіть про себе\", створює акаунт
+                    і повертає JWT access-токен.""")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Акаунт створено"),
+            @ApiResponse(responseCode = "400", description = "Помилка валідації або недійсний код"),
+            @ApiResponse(responseCode = "409", description = "Email уже зайнятий (EMAIL_TAKEN)")
+    })
+    @PostMapping("/oauth/google/complete")
+    public ResponseEntity<AuthResponse> googleComplete(
+            @Valid @RequestBody CompleteGoogleRegistrationRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(oAuthAccountService.completeRegistration(request));
+    }
+
+    private String resolveBackendBaseUrl() {
+        String base = backendBaseUrl == null ? "" : backendBaseUrl.trim();
+        while (base.endsWith("/")) {
+            base = base.substring(0, base.length() - 1);
+        }
+        return base;
     }
 }

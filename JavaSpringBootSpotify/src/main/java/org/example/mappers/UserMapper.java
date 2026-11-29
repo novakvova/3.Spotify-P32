@@ -19,12 +19,24 @@ public final class UserMapper {
                 user.getFullName(),
                 user.getBirthDate(),
                 user.getGender(),
-                user.getImage() == null || user.getImage().isBlank()
-                        ? null
-                        : "/uploads/medium/" + user.getImage(),
+                resolveImage(user.getImage()),
                 user.getPremiumUntil(),
                 user.getRoles().stream()
                         .map(RoleEntity::getName)
                         .collect(Collectors.toCollection(TreeSet::new)));
+    }
+
+    /**
+     * Локальні аватари зберігаються як ім'я файлу, а Google-аватари — як
+     * абсолютний URL. Тому префікс /uploads/medium/ додаємо лише до локальних.
+     */
+    private static String resolveImage(String image) {
+        if (image == null || image.isBlank()) {
+            return null;
+        }
+        if (image.startsWith("http://") || image.startsWith("https://")) {
+            return image;
+        }
+        return "/uploads/medium/" + image;
     }
 }
