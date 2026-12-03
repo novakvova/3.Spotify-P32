@@ -40,6 +40,7 @@ dotnet ef database update
 docker build -t test-api .
 docker build --no-cache -t test-api .
 docker run -d --restart=always --name test-api-container -p 8154:8080 test-api
+docker run -d --restart=always --name test-api-container -p 8154:8434 --env-file .env test-api
 
 docker tag test-api:latest novakvova/test-api:latest
 docker push novakvova/test-api:latest
