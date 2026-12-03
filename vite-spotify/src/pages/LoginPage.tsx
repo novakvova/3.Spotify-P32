@@ -12,6 +12,7 @@ import {
 } from '../services/auth/authApi'
 import { setCredentials } from '../store/slices/authSlice'
 import { useAppDispatch } from '../store/hooks'
+import { startGoogleOAuth } from '../utils/startGoogleOAuth'
 
 import logoSonoraIcon from '../assets/auth/logo-sonora-icon.png'
 import googleIcon from '../assets/auth/google.svg'
@@ -49,6 +50,7 @@ const CODE_KEYS: Array<keyof CodeLoginFormValues> = ['d0', 'd1', 'd2', 'd3']
 
 export default function LoginPage() {
     const navigate = useNavigate()
+    const [searchParams] = useSearchParams()
     const dispatch = useAppDispatch()
     const { t } = useTranslation()
     const [loginEmail, { isLoading: isSendingCode }] = useLoginEmailMutation()
@@ -62,6 +64,13 @@ export default function LoginPage() {
     const [view, setView] = useState<'email' | 'password' | 'code'>('email')
     const [showPassword, setShowPassword] = useState(false)
     const [codeResentMessage, setCodeResentMessage] = useState('')
+    const oauthError = searchParams.get('oauthError')
+    const oauthErrorMessage =
+        oauthError === 'ACCESS_DENIED'
+            ? 'Вхід через Google скасовано.'
+            : oauthError
+              ? 'Не вдалося увійти через Google. Спробуйте ще раз.'
+              : ''
 
     const codeInputRefs = [
         useRef<HTMLInputElement>(null),
@@ -428,6 +437,16 @@ export default function LoginPage() {
                             {t('login.passwordTitle')}
                         </h1>
                     </div>
+
+                    {oauthErrorMessage && (
+                        <p
+                            role="alert"
+                            className="w-full text-center text-sm text-red-300"
+                            style={{ marginTop: '16px' }}
+                        >
+                            {oauthErrorMessage}
+                        </p>
+                    )}
 
                     <form
                         onSubmit={handleSubmit(onPasswordSubmit)}

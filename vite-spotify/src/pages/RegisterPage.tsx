@@ -9,6 +9,7 @@ import { useCheckEmailMutation, useRegisterMutation } from '../services/auth/aut
 import { setCredentials } from '../store/slices/authSlice'
 import { useAppDispatch } from '../store/hooks'
 import type { Gender } from '../types/IUser'
+import { startGoogleOAuth } from '../utils/startGoogleOAuth'
 
 import logoSonoraIcon from '../assets/auth/logo-sonora-icon.png'
 import googleIcon from '../assets/auth/google.svg'

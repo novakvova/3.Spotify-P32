@@ -65,4 +65,34 @@ public class AuthException extends RuntimeException {
             "Новий пароль має відрізнятися від поточного",
             HttpStatus.BAD_REQUEST);
     }
+
+    public static AuthException oauthCodeInvalid() {
+        return new AuthException("OAUTH_CODE_INVALID", "code",
+            "Посилання для входу через Google недійсне або прострочене. Спробуйте ще раз.",
+            HttpStatus.BAD_REQUEST);
+    }
+
+    public static AuthException oauthEmailNotVerified() {
+        return new AuthException("OAUTH_EMAIL_NOT_VERIFIED", "email",
+            "Google не підтвердив вашу електронну пошту. Увійдіть іншим способом.",
+            HttpStatus.BAD_REQUEST);
+    }
+
+    public static AuthException oauthAccountAlreadyLinked() {
+        return new AuthException("OAUTH_ACCOUNT_ALREADY_LINKED", "email",
+            "Ця електронна пошта вже прив'язана до іншого Google-акаунта.",
+            HttpStatus.CONFLICT);
+    }
+
+    public static AuthException oauthFailed() {
+        return new AuthException("OAUTH_FAILED", null,
+            "Не вдалося увійти через Google. Спробуйте ще раз.",
+            HttpStatus.BAD_REQUEST);
+    }
+
+    public static AuthException oauthDisabled() {
+        return new AuthException("OAUTH_DISABLED", null,
+            "Вхід через Google тимчасово недоступний. Скористайтеся входом за паролем або кодом.",
+            HttpStatus.SERVICE_UNAVAILABLE);
+    }
 }
