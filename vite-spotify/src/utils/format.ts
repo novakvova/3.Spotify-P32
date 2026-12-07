@@ -1,3 +1,4 @@
+import env from '../env'
 import type { ISong } from '../types/ISong'
 import type { IAlbum } from '../types/IAlbum'
 
@@ -9,7 +10,7 @@ export function formatTime(seconds: number): string {
 }
 
 export function getSongUrl(fileName: string): string {
-    return `/mp3songs/${encodeURIComponent(fileName)}`
+    return `${env.MP3_URL}/${encodeURIComponent(fileName)}`
 }
 
 export function getAvatarUrl(
@@ -17,8 +18,9 @@ export function getAvatarUrl(
     size: 'small' | 'medium' | 'original' = 'small'
 ): string {
     if (!image) return '/default-avatar.png'
-    return `/uploads/${size}/${image}`
+    return `${env.UPLOADS_URL}/${size}/${image}`
 }
+
 export function getInitial(name: string): string {
     return name?.[0]?.toUpperCase() ?? '?'
 }
@@ -34,7 +36,8 @@ export function getMediaUrl(url?: string | null): string | null {
     ) {
         return trimmed
     }
-    return trimmed.startsWith('/') ? trimmed : `/${trimmed}`
+    const normalizedPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`
+    return `${env.API_URL}${normalizedPath}`
 }
 
 export function resolveSongCover(
