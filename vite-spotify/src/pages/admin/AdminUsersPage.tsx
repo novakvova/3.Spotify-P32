@@ -29,6 +29,7 @@ import { useAppSelector } from '../../store/hooks'
 import { selectCurrentUser } from '../../store/slices/authSlice'
 import type { IAdminUser, UserGender } from '../../types/IAdminUser'
 import MediaImage from '../../components/MediaImage'
+import env from '../../env'
 import { extractApiErrorMessage } from './adminUtils'
 
 type UserFilterMode = 'all' | 'active' | 'blocked' | 'admins'
@@ -41,7 +42,7 @@ function resolveUserAvatarSrc(image: string | null): string | null {
     if (trimmed.startsWith('/') || trimmed.startsWith('http')) {
         return trimmed
     }
-    return `/uploads/small/${trimmed}`
+    return `${env.UPLOADS_URL}/small/${trimmed}`
 }
 
 function isAdminRoleName(role: string): boolean {
