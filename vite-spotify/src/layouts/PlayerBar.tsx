@@ -63,7 +63,7 @@ export default function PlayerBar() {
 
     if (!isAuth) {
         return (
-            <footer className="fixed bottom-16 md:bottom-0 left-0 right-0 min-h-22 w-full bg-gradient-to-r from-sonora-dark via-sonora-purple to-sonora-light font-inter flex flex-wrap items-center justify-between gap-4 px-6 py-4 shrink-0 select-none z-50 border-t border-white/20">
+            <footer className="fixed bottom-16 md:bottom-0 left-0 right-0 min-h-22 w-full bg-gradient-to-r from-sonora-dark via-sonora-purple to-sonora-light font-inter flex flex-wrap items-center justify-between gap-4 px-6 py-4 shrink-0 select-none z-40 border-t border-white/20">
                 <div className="flex flex-col text-white">
                     <p className="font-bold text-sm uppercase tracking-wider">
                         {t('webPlayer.guestBannerTitle')}
@@ -129,7 +129,7 @@ export default function PlayerBar() {
     }
 
     return (
-        <footer className="fixed bottom-16 md:bottom-0 left-0 right-0 h-20 sm:h-24 w-full bg-sonora-dark font-inter flex items-center justify-between px-2.5 sm:px-5 gap-1.5 sm:gap-4 shrink-0 select-none z-50 border-t border-white/10">
+        <footer className="fixed bottom-16 md:bottom-0 left-0 right-0 h-20 sm:h-24 w-full bg-sonora-dark font-inter flex items-center justify-between px-2.5 sm:px-5 gap-1.5 sm:gap-4 shrink-0 select-none z-40 border-t border-white/10">
             <div className="flex items-center min-w-0 gap-2 sm:gap-4 w-24 sm:w-44 lg:w-64 shrink-0">
                 <MediaImage
                     src={currentCoverUrl}

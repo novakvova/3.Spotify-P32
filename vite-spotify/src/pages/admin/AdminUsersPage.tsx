@@ -29,21 +29,12 @@ import { useAppSelector } from '../../store/hooks'
 import { selectCurrentUser } from '../../store/slices/authSlice'
 import type { IAdminUser, UserGender } from '../../types/IAdminUser'
 import MediaImage from '../../components/MediaImage'
-import env from '../../env'
+import { resolveUserAvatarUrl } from '../../utils/format'
 import { extractApiErrorMessage } from './adminUtils'
 
 type UserFilterMode = 'all' | 'active' | 'blocked' | 'admins'
 
 const GENDERS: UserGender[] = ['UNDISCLOSED', 'MALE', 'FEMALE', 'NONEBINARY', 'OTHER']
-
-function resolveUserAvatarSrc(image: string | null): string | null {
-    if (!image || !image.trim()) return null
-    const trimmed = image.trim()
-    if (trimmed.startsWith('/') || trimmed.startsWith('http')) {
-        return trimmed
-    }
-    return `${env.UPLOADS_URL}/small/${trimmed}`
-}
 
 function isAdminRoleName(role: string): boolean {
     return role.toLowerCase().includes('admin')
@@ -122,6 +113,19 @@ export default function AdminUsersPage() {
             setSearchParams({}, { replace: true })
         }
     }, [searchParams, setSearchParams, openCreateModal])
+
+    useEffect(() => {
+        if (!isCreateOpen && !rolesTarget && !deletingTarget) return
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setIsCreateOpen(false)
+                setRolesTarget(null)
+                setDeletingTarget(null)
+            }
+        }
+        window.addEventListener('keydown', handleKeyDown)
+        return () => window.removeEventListener('keydown', handleKeyDown)
+    }, [isCreateOpen, rolesTarget, deletingTarget])
 
     const currentAdminEmail = (profile?.email || currentUser?.email || '').toLowerCase()
     const currentAdminUsername = (
@@ -482,7 +486,7 @@ export default function AdminUsersPage() {
                                         <td className="py-3 px-4">
                                             <div className="flex items-center gap-3 min-w-0">
                                                 <MediaImage
-                                                    src={resolveUserAvatarSrc(u.image)}
+                                                    src={resolveUserAvatarUrl(u.image, 'small')}
                                                     alt={u.username}
                                                     className="w-10 h-10 rounded-full overflow-hidden bg-linear-to-br from-sonora-purple to-sonora-pink flex items-center justify-center shrink-0 font-bold text-sm text-white"
                                                     fallback={<span>{initial}</span>}
@@ -616,7 +620,7 @@ export default function AdminUsersPage() {
 
             {isCreateOpen && (
                 <div
-                    className="fixed inset-0 z-50 bg-sonora-deep/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+                    className="fixed inset-0 z-60 bg-sonora-deep/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
                     onClick={() => setIsCreateOpen(false)}
                 >
                     <div
@@ -795,11 +799,11 @@ export default function AdminUsersPage() {
 
             {rolesTarget && (
                 <div
-                    className="fixed inset-0 z-50 bg-sonora-deep/80 backdrop-blur-xs flex items-center justify-center p-4"
+                    className="fixed inset-0 z-60 bg-sonora-deep/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
                     onClick={() => setRolesTarget(null)}
                 >
                     <div
-                        className="w-full max-w-md rounded-3xl bg-sonora-panel border border-white/20 p-6 sm:p-7 shadow-2xl"
+                        className="w-full max-w-md rounded-3xl bg-sonora-panel border border-white/20 p-6 sm:p-7 shadow-2xl my-auto"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="flex items-center justify-between mb-5">
@@ -893,11 +897,11 @@ export default function AdminUsersPage() {
 
             {deletingTarget && (
                 <div
-                    className="fixed inset-0 z-50 bg-sonora-deep/80 backdrop-blur-xs flex items-center justify-center p-4"
+                    className="fixed inset-0 z-60 bg-sonora-deep/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
                     onClick={() => setDeletingTarget(null)}
                 >
                     <div
-                        className="w-full max-w-md rounded-3xl bg-sonora-panel border border-white/20 p-6 shadow-2xl"
+                        className="w-full max-w-md rounded-3xl bg-sonora-panel border border-white/20 p-6 shadow-2xl my-auto"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <h3 className="text-lg font-extrabold text-white mb-2">

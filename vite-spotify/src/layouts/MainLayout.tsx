@@ -41,7 +41,7 @@ export default function MainLayout() {
 
             {showAuthModal && (
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-sonora-deep/80 backdrop-blur-xs"
+                    className="fixed inset-0 z-60 flex items-center justify-center px-4 bg-sonora-deep/80 backdrop-blur-xs"
                     onClick={() => dispatch(setShowAuthModal(false))}
                 >
                     <div

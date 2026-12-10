@@ -75,6 +75,8 @@ export default function App() {
                 </Route>
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
+                <Route path="/auth/google/callback" element={<GoogleOAuthCallbackPage />} />
+                <Route path="/auth/google/complete" element={<GoogleRegistrationPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />
                 <Route path="/forgot-password/:token" element={<ForgotPasswordPage />} />
             </Routes>
