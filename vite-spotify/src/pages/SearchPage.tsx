@@ -22,8 +22,9 @@ export default function SearchPage() {
     const currentSong = useAppSelector(selectCurrentSong)
     const isPlaying = useAppSelector(selectIsPlaying)
 
-    const { data, isLoading } = useGlobalSearchQuery(query, {
-        skip: query.trim().length < 2,
+    const trimmedQuery = query.trim()
+    const { data, isLoading } = useGlobalSearchQuery(trimmedQuery, {
+        skip: trimmedQuery.length < 1,
     })
     const { data: albumsData } = useGetAlbumsQuery()
 
@@ -32,7 +33,7 @@ export default function SearchPage() {
         else dispatch(playSong({ song, queue }))
     }
 
-    if (!query)
+    if (!trimmedQuery)
         return (
             <div className="w-full">
                 <h1 className="text-3xl font-extrabold mb-2 text-white">

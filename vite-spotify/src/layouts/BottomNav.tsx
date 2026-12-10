@@ -5,7 +5,7 @@ import { Home, Music, Layers, Mic2, Disc } from 'lucide-react'
 export default function BottomNav() {
     const { t } = useTranslation()
     return (
-        <nav className="md:hidden fixed bottom-0 left-0 w-full h-16 bg-sonora-dark border-t border-white/15 flex items-center justify-around z-50 px-1">
+        <nav className="md:hidden fixed bottom-0 left-0 w-full h-16 bg-sonora-dark border-t border-white/15 flex items-center justify-around z-40 px-1">
             <NavLink to="/player" end className={({ isActive }) => `flex flex-col items-center gap-1 text-xs flex-1 ${isActive ? 'text-sonora-light' : 'text-white/80'}`}>
                 <Home size={20} />
                 <span className="truncate">{t('webPlayer.home')}</span>

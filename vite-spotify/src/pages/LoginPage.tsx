@@ -1,5 +1,5 @@
 import { useMemo, useState, useRef } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -67,9 +67,9 @@ export default function LoginPage() {
     const oauthError = searchParams.get('oauthError')
     const oauthErrorMessage =
         oauthError === 'ACCESS_DENIED'
-            ? 'Вхід через Google скасовано.'
+            ? t('googleAuth.oauthCancelled')
             : oauthError
-              ? 'Не вдалося увійти через Google. Спробуйте ще раз.'
+              ? t('googleAuth.oauthGenericError')
               : ''
 
     const codeInputRefs = [
@@ -302,6 +302,15 @@ export default function LoginPage() {
                         {t('login.emailTitle')}
                     </h1>
 
+                    {oauthErrorMessage && (
+                        <p
+                            role="alert"
+                            className="w-full text-center text-sm text-red-300 mt-4"
+                        >
+                            {oauthErrorMessage}
+                        </p>
+                    )}
+
                     <form
                         onSubmit={handleEmailContinue}
                         noValidate
@@ -363,6 +372,7 @@ export default function LoginPage() {
                     <div className="w-full flex flex-col mt-10 gap-3.5">
                         <button
                             type="button"
+                            onClick={startGoogleOAuth}
                             className="cursor-pointer w-full flex items-center justify-between border border-white text-white font-semibold transition-opacity hover:opacity-85 h-14 rounded-full px-5 text-base leading-6"
                         >
                             <span className="shrink-0 w-5 h-5">
@@ -441,8 +451,7 @@ export default function LoginPage() {
                     {oauthErrorMessage && (
                         <p
                             role="alert"
-                            className="w-full text-center text-sm text-red-300"
-                            style={{ marginTop: '16px' }}
+                            className="w-full text-center text-sm text-red-300 mt-4"
                         >
                             {oauthErrorMessage}
                         </p>

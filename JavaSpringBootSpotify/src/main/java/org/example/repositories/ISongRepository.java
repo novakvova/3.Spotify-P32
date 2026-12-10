@@ -17,7 +17,20 @@ public interface ISongRepository extends JpaRepository<Song, Long> {
     Page<Song> findAll(Pageable pageable);
     Optional<Song> findByNameAndAlbumId(String name, Long albumId);
     List<Song> findByNameContainingIgnoreCase(String name);
+    Page<Song> findByNameContainingIgnoreCase(String name, Pageable pageable);
     List<Song> findByAlbumId(Long albumId);
+
+    @Query(
+            value = "SELECT DISTINCT s FROM Song s JOIN s.genres g WHERE g.id = :genreId",
+            countQuery = "SELECT COUNT(DISTINCT s.id) FROM Song s JOIN s.genres g WHERE g.id = :genreId"
+    )
+    Page<Song> findByGenreId(@Param("genreId") Long genreId, Pageable pageable);
+
+    @Query(
+            value = "SELECT DISTINCT s FROM Song s JOIN s.genres g WHERE g.id = :genreId AND LOWER(s.name) LIKE LOWER(CONCAT('%', :name, '%'))",
+            countQuery = "SELECT COUNT(DISTINCT s.id) FROM Song s JOIN s.genres g WHERE g.id = :genreId AND LOWER(s.name) LIKE LOWER(CONCAT('%', :name, '%'))"
+    )
+    Page<Song> findByGenreIdAndName(@Param("genreId") Long genreId, @Param("name") String name, Pageable pageable);
 
     @Modifying
     @Query("UPDATE Song s SET s.playCount = COALESCE(s.playCount, 0) + 1 WHERE s.id = :songId")

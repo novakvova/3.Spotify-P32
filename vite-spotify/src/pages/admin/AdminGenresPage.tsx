@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
@@ -69,11 +69,23 @@ export default function AdminGenresPage() {
         setModalMode('edit')
     }
 
-    const closeModal = () => {
+    const closeModal = useCallback(() => {
         setModalMode(null)
         setEditingGenre(null)
         setFormError(null)
-    }
+    }, [])
+
+    useEffect(() => {
+        if (!modalMode && !deletingTarget) return
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                closeModal()
+                setDeletingTarget(null)
+            }
+        }
+        window.addEventListener('keydown', handleKeyDown)
+        return () => window.removeEventListener('keydown', handleKeyDown)
+    }, [modalMode, deletingTarget, closeModal])
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
@@ -285,11 +297,11 @@ export default function AdminGenresPage() {
 
             {modalMode && (
                 <div
-                    className="fixed inset-0 z-50 bg-sonora-deep/80 backdrop-blur-xs flex items-center justify-center p-4"
+                    className="fixed inset-0 z-60 bg-sonora-deep/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
                     onClick={closeModal}
                 >
                     <div
-                        className="w-full max-w-md rounded-3xl bg-sonora-panel border border-white/20 p-6 sm:p-7 shadow-2xl"
+                        className="w-full max-w-md rounded-3xl bg-sonora-panel border border-white/20 p-6 sm:p-7 shadow-2xl my-auto"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="flex items-center justify-between mb-5">
@@ -366,11 +378,11 @@ export default function AdminGenresPage() {
 
             {deletingTarget && (
                 <div
-                    className="fixed inset-0 z-50 bg-sonora-deep/80 backdrop-blur-xs flex items-center justify-center p-4"
+                    className="fixed inset-0 z-60 bg-sonora-deep/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
                     onClick={() => setDeletingTarget(null)}
                 >
                     <div
-                        className="w-full max-w-md rounded-3xl bg-sonora-panel border border-white/20 p-6 shadow-2xl"
+                        className="w-full max-w-md rounded-3xl bg-sonora-panel border border-white/20 p-6 shadow-2xl my-auto"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <h3 className="text-lg font-extrabold text-white mb-2">

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { useAppDispatch } from '../store/hooks'
 import { setCredentials } from '../store/slices/authSlice'
 import {
@@ -9,12 +10,12 @@ import {
 import { authErrorMessage } from '../utils/authErrorMessage'
 import type { Gender } from '../types/IUser'
 
-const GENDERS: Array<{ value: Gender; label: string }> = [
-    { value: 'MALE', label: 'Чоловіча' },
-    { value: 'FEMALE', label: 'Жіноча' },
-    { value: 'OTHER', label: 'Інша' },
-    { value: 'NONEBINARY', label: 'Небінарна' },
-    { value: 'UNDISCLOSED', label: 'Не хочу вказувати' },
+const GENDER_VALUES: Gender[] = [
+    'MALE',
+    'FEMALE',
+    'OTHER',
+    'NONEBINARY',
+    'UNDISCLOSED',
 ]
 
 function yesterdayAsDateInputValue(): string {
@@ -27,6 +28,7 @@ function yesterdayAsDateInputValue(): string {
 }
 
 export default function GoogleRegistrationPage() {
+    const { t } = useTranslation()
     const [searchParams] = useSearchParams()
     const navigate = useNavigate()
     const dispatch = useAppDispatch()
@@ -47,7 +49,7 @@ export default function GoogleRegistrationPage() {
         started.current = true
 
         if (!code) {
-            setError('Посилання для реєстрації недійсне. Спробуйте ще раз через Google.')
+            setError(t('googleAuth.regInvalidLink'))
             setIsLoading(false)
             return
         }
@@ -64,16 +66,16 @@ export default function GoogleRegistrationPage() {
                 setError(
                     authErrorMessage(
                         requestError,
-                        'Не вдалося отримати дані Google. Спробуйте ще раз.'
+                        t('googleAuth.regPreviewFailed')
                     )
                 )
             })
             .finally(() => setIsLoading(false))
-    }, [code, loadPreview])
+    }, [code, loadPreview, t])
 
     const handleGenderChange = (value: string) => {
-        const selected = GENDERS.find((option) => option.value === value)
-        setGender(selected?.value ?? '')
+        const selected = GENDER_VALUES.find((option) => option === value)
+        setGender(selected ?? '')
     }
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -81,7 +83,7 @@ export default function GoogleRegistrationPage() {
         setError('')
 
         if (!code || !fullName.trim() || !birthDate || !gender) {
-            setError('Заповніть усі обов’язкові поля.')
+            setError(t('googleAuth.regRequiredFields'))
             return
         }
 
@@ -94,7 +96,7 @@ export default function GoogleRegistrationPage() {
             }).unwrap()
 
             if (!response.user) {
-                setError('Акаунт створено, але не вдалося отримати дані користувача. Увійдіть ще раз.')
+                setError(t('googleAuth.regMissingUser'))
                 return
             }
 
@@ -104,39 +106,38 @@ export default function GoogleRegistrationPage() {
             setError(
                 authErrorMessage(
                     requestError,
-                    'Не вдалося завершити реєстрацію. Перевірте дані або почніть її знову.'
+                    t('googleAuth.regFailed')
                 )
             )
         }
     }
 
     return (
-        <main
-            className="min-h-screen w-full flex flex-col items-center px-4 py-12 text-white"
-            style={{ backgroundColor: '#280a3a', fontFamily: "'Inter', sans-serif" }}
-        >
-            <section className="w-full max-w-[420px] mt-12">
+        <main className="min-h-screen w-full flex flex-col items-center px-4 py-12 text-white bg-sonora-dark font-inter">
+            <section className="w-full max-w-md mt-12">
                 <Link to="/" className="block text-center text-2xl font-bold">
                     Sonora
                 </Link>
                 <h1 className="mt-8 text-center text-2xl font-semibold">
-                    Розкажіть про себе
+                    {t('googleAuth.tellAboutYourself')}
                 </h1>
 
                 {isLoading ? (
-                    <p role="status" className="mt-8 text-center">Завантажуємо дані Google…</p>
+                    <p role="status" className="mt-8 text-center">
+                        {t('googleAuth.loadingGoogleData')}
+                    </p>
                 ) : error && !email ? (
                     <div className="mt-8 text-center">
                         <p role="alert" className="text-sm text-red-300">{error}</p>
                         <Link className="mt-6 inline-block font-bold underline" to="/login">
-                            Повернутися до входу
+                            {t('googleAuth.backToLogin')}
                         </Link>
                     </div>
                 ) : (
                     <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5">
                         <div>
                             <label htmlFor="google-email" className="mb-2 block text-sm font-semibold">
-                                Електронна пошта
+                                {t('googleAuth.emailLabel')}
                             </label>
                             <input
                                 id="google-email"
@@ -149,7 +150,7 @@ export default function GoogleRegistrationPage() {
 
                         <div>
                             <label htmlFor="google-full-name" className="mb-2 block text-sm font-semibold">
-                                Ім’я
+                                {t('googleAuth.nameLabel')}
                             </label>
                             <input
                                 id="google-full-name"
@@ -164,7 +165,7 @@ export default function GoogleRegistrationPage() {
 
                         <div>
                             <label htmlFor="google-birth-date" className="mb-2 block text-sm font-semibold">
-                                Дата народження
+                                {t('googleAuth.birthDateLabel')}
                             </label>
                             <input
                                 id="google-birth-date"
@@ -180,19 +181,21 @@ export default function GoogleRegistrationPage() {
 
                         <div>
                             <label htmlFor="google-gender" className="mb-2 block text-sm font-semibold">
-                                Стать
+                                {t('googleAuth.genderLabel')}
                             </label>
                             <select
                                 id="google-gender"
                                 required
                                 value={gender}
                                 onChange={(event) => handleGenderChange(event.target.value)}
-                                className="w-full rounded border border-white/60 bg-[#280a3a] px-4 py-3 text-white"
+                                className="w-full rounded border border-white/60 bg-sonora-dark px-4 py-3 text-white"
                             >
-                                <option value="" disabled>Оберіть варіант</option>
-                                {GENDERS.map((option) => (
-                                    <option key={option.value} value={option.value}>
-                                        {option.label}
+                                <option value="" disabled>
+                                    {t('googleAuth.genderPlaceholder')}
+                                </option>
+                                {GENDER_VALUES.map((value) => (
+                                    <option key={value} value={value}>
+                                        {t(`register.genders.${value}`)}
                                     </option>
                                 ))}
                             </select>
@@ -203,9 +206,9 @@ export default function GoogleRegistrationPage() {
                         <button
                             type="submit"
                             disabled={isSubmitting}
-                            className="mt-2 rounded-full bg-white px-6 py-3 font-bold text-black disabled:opacity-60"
+                            className="mt-2 rounded-full bg-white px-6 py-3 font-bold text-black disabled:opacity-60 cursor-pointer"
                         >
-                            {isSubmitting ? 'Зачекайте…' : 'Завершити реєстрацію'}
+                            {isSubmitting ? t('googleAuth.submitting') : t('googleAuth.completeBtn')}
                         </button>
                     </form>
                 )}
