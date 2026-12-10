@@ -50,36 +50,36 @@ export const Footer: React.FC = () => {
                             <Link to="/about" className="flex flex-col font-normal justify-center w-full hover:underline">
                                 <span className="leading-7">{t('footer.about')}</span>
                             </Link>
-                            <div className="flex flex-col font-normal justify-center w-full">
-                                <p className="leading-7">{t('footer.jobs')}</p>
-                            </div>
+                            <Link to="/about" className="flex flex-col font-normal justify-center w-full hover:underline">
+                                <span className="leading-7">{t('footer.jobs')}</span>
+                            </Link>
                         </div>
 
                         <div className="flex flex-col gap-7 items-start shrink-0">
                             <div className="flex flex-col font-bold justify-center w-full">
                                 <p className="leading-6">{t('footer.communities')}</p>
                             </div>
-                            <div className="flex flex-col font-normal justify-center w-full">
-                                <p className="leading-7">{t('footer.forArtists')}</p>
-                            </div>
-                            <div className="flex flex-col font-normal justify-center w-full">
-                                <p className="leading-7">{t('footer.creators')}</p>
-                            </div>
-                            <div className="flex flex-col font-normal justify-center w-full">
-                                <p className="leading-7">{t('footer.authors')}</p>
-                            </div>
-                            <div className="flex flex-col font-normal justify-center w-full">
-                                <p className="leading-7">{t('footer.developers')}</p>
-                            </div>
-                            <div className="flex flex-col font-normal justify-center w-full">
-                                <p className="leading-7">{t('footer.advertising')}</p>
-                            </div>
-                            <div className="flex flex-col font-normal justify-center w-full">
-                                <p className="leading-7">{t('footer.investors')}</p>
-                            </div>
-                            <div className="flex flex-col font-normal justify-center w-full">
-                                <p className="leading-7">{t('footer.vendors')}</p>
-                            </div>
+                            <Link to="/community" className="flex flex-col font-normal justify-center w-full hover:underline">
+                                <span className="leading-7">{t('footer.forArtists')}</span>
+                            </Link>
+                            <Link to="/community" className="flex flex-col font-normal justify-center w-full hover:underline">
+                                <span className="leading-7">{t('footer.creators')}</span>
+                            </Link>
+                            <Link to="/community" className="flex flex-col font-normal justify-center w-full hover:underline">
+                                <span className="leading-7">{t('footer.authors')}</span>
+                            </Link>
+                            <Link to="/community" className="flex flex-col font-normal justify-center w-full hover:underline">
+                                <span className="leading-7">{t('footer.developers')}</span>
+                            </Link>
+                            <Link to="/community" className="flex flex-col font-normal justify-center w-full hover:underline">
+                                <span className="leading-7">{t('footer.advertising')}</span>
+                            </Link>
+                            <Link to="/community" className="flex flex-col font-normal justify-center w-full hover:underline">
+                                <span className="leading-7">{t('footer.investors')}</span>
+                            </Link>
+                            <Link to="/community" className="flex flex-col font-normal justify-center w-full hover:underline">
+                                <span className="leading-7">{t('footer.vendors')}</span>
+                            </Link>
                         </div>
 
                         <div className="flex flex-col gap-7 items-start shrink-0">
@@ -92,12 +92,12 @@ export const Footer: React.FC = () => {
                             <Link to="/player" className="flex flex-col font-normal justify-center w-full hover:underline">
                                 <span className="leading-7">{t('footer.webPlayer')}</span>
                             </Link>
-                            <div className="flex flex-col font-normal justify-center w-full">
-                                <p className="leading-7">{t('footer.mobileApp')}</p>
-                            </div>
-                            <div className="flex flex-col font-normal justify-center w-full">
-                                <p className="leading-7">{t('footer.importMusic')}</p>
-                            </div>
+                            <Link to="/support" className="flex flex-col font-normal justify-center w-full hover:underline">
+                                <span className="leading-7">{t('footer.mobileApp')}</span>
+                            </Link>
+                            <Link to="/player" className="flex flex-col font-normal justify-center w-full hover:underline">
+                                <span className="leading-7">{t('footer.importMusic')}</span>
+                            </Link>
                         </div>
 
                         <div className="flex flex-col gap-7 items-start shrink-0">
@@ -126,32 +126,50 @@ export const Footer: React.FC = () => {
                     </div>
 
                     <div className="flex gap-5 items-center relative shrink-0">
-                        <div className="relative shrink-0 w-12 h-12 flex items-center justify-center">
+                        <a
+                            href="https://www.instagram.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Instagram"
+                            className="relative shrink-0 w-12 h-12 flex items-center justify-center hover:opacity-85 transition-opacity"
+                        >
                             <svg preserveAspectRatio="none" overflow="visible" className="block absolute inset-0" width="48" height="48" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <circle cx="25" cy="25" r="25" fill={colors.inst} />
                             </svg>
                             <div className="relative z-10 w-6 h-6 pointer-events-none">
                                 <img alt="Instagram" className="block w-full h-full" src={imgInst} />
                             </div>
-                        </div>
+                        </a>
 
-                        <div className="relative shrink-0 w-12 h-12 flex items-center justify-center">
+                        <a
+                            href="https://www.facebook.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Facebook"
+                            className="relative shrink-0 w-12 h-12 flex items-center justify-center hover:opacity-85 transition-opacity"
+                        >
                             <svg preserveAspectRatio="none" overflow="visible" className="block absolute inset-0" width="48" height="48" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <circle cx="25" cy="25" r="25" fill={colors.fb} />
                             </svg>
                             <div className="relative z-10 w-6 h-6 pointer-events-none">
                                 <img alt="Facebook" className="block w-full h-full" src={imgFaceb} />
                             </div>
-                        </div>
+                        </a>
 
-                        <div className="relative shrink-0 w-12 h-12 flex items-center justify-center">
+                        <a
+                            href="https://www.tiktok.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="TikTok"
+                            className="relative shrink-0 w-12 h-12 flex items-center justify-center hover:opacity-85 transition-opacity"
+                        >
                             <svg preserveAspectRatio="none" overflow="visible" className="block absolute inset-0" width="48" height="48" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <circle cx="25" cy="25" r="25" fill={colors.tiktok} />
                             </svg>
                             <div className="relative z-10 w-6 h-6 pointer-events-none">
                                 <img alt="TikTok" className="block w-full h-full" src={imgTikTok} />
                             </div>
-                        </div>
+                        </a>
                     </div>
                 </div>
             </div>

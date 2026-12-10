@@ -211,10 +211,21 @@ export const MainPage: React.FC = () => {
                             </p>
 
                             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
-                                <button className="bg-sonora-deep text-white font-bold py-3.5 px-7 rounded-full hover:opacity-90 transition text-center cursor-pointer">
+                                <Link
+                                    to="/register"
+                                    className="bg-sonora-deep text-white font-bold py-3.5 px-7 rounded-full hover:opacity-90 transition text-center cursor-pointer"
+                                >
                                     {t('main.tryFree')}
-                                </button>
-                                <button className="border border-sonora-deep text-sonora-deep font-bold py-3.5 px-7 rounded-full hover:bg-black/5 transition text-center cursor-pointer">
+                                </Link>
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        document
+                                            .getElementById('plans')
+                                            ?.scrollIntoView({ behavior: 'smooth' })
+                                    }
+                                    className="border border-sonora-deep text-sonora-deep font-bold py-3.5 px-7 rounded-full hover:bg-black/5 transition text-center cursor-pointer"
+                                >
                                     {t('main.allPlans')}
                                 </button>
                             </div>
@@ -232,7 +243,10 @@ export const MainPage: React.FC = () => {
                 <h2 className="text-4xl md:text-5xl font-extrabold mb-4 text-sonora-deep">{t('main.comparisonTitle')}</h2>
 
                 <p className="text-sonora-deep font-bold text-lg md:text-xl mb-12 leading-relaxed max-w-2xl mx-auto">
-                    {t('main.comparisonText1')} <span className="text-sonora-purple">{t('main.premiumLabel')}</span> {t('main.comparisonText2')}<br className="hidden sm:inline" />
+                    {t('main.comparisonText1')}{' '}
+                    <span className="text-sonora-purple">{t('main.premiumLabel')}</span>{' '}
+                    {t('main.comparisonText2')}{' '}
+                    <br className="hidden sm:inline" />
                     {t('main.comparisonText3')}
                 </p>
 
@@ -267,12 +281,14 @@ export const MainPage: React.FC = () => {
             </section>
 
             {/* Subscription Cards Section */}
-            <section className="py-20 bg-white px-4">
+            <section id="plans" className="py-20 bg-white px-4">
                 <div className="max-w-6xl mx-auto text-center mb-10">
                     <h2 className="text-3xl md:text-4xl font-extrabold mb-3 text-sonora-deep">{t('main.availableTitle')}</h2>
 
                     <p className="text-sonora-deep font-bold max-w-2xl mx-auto mb-6 text-sm md:text-base leading-snug">
-                        {t('main.availableText1')} <span className="text-sonora-purple">{t('main.premiumLabel')}</span>{t('main.availableText2')}
+                        {t('main.availableText1')}{' '}
+                        <span className="text-sonora-purple">{t('main.premiumLabel')}</span>{' '}
+                        {t('main.availableText2')}
                     </p>
 
                     <div className="flex justify-center mb-16">

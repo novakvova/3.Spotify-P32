@@ -9,6 +9,7 @@ import { useCheckEmailMutation, useRegisterMutation } from '../services/auth/aut
 import { setCredentials } from '../store/slices/authSlice'
 import { useAppDispatch } from '../store/hooks'
 import type { Gender } from '../types/IUser'
+import { startGoogleOAuth } from '../utils/startGoogleOAuth'
 
 import logoSonoraIcon from '../assets/auth/logo-sonora-icon.png'
 import googleIcon from '../assets/auth/google.svg'
@@ -394,6 +395,7 @@ export default function RegisterPage() {
                     <div className="w-full flex flex-col mt-10 gap-3.5">
                         <button
                             type="button"
+                            onClick={startGoogleOAuth}
                             className="cursor-pointer w-full flex items-center justify-between border border-white text-white font-semibold transition-opacity hover:opacity-85 h-14 rounded-full px-5 text-base leading-6"
                         >
                             <span className="shrink-0 w-5 h-5">

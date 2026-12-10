@@ -25,6 +25,12 @@ export interface IResetPasswordResponse {
     message: string;
 }
 
+export interface IGoogleRegistrationPreview {
+    email: string;
+    fullName: string | null;
+    picture: string | null;
+}
+
 export interface IRegisterRequest {
     email: string;
     password: string;

@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Header } from '../components/Header.tsx'
 import creatorHeroBg from '../assets/home/creator-hero-bg.png'
@@ -78,9 +79,12 @@ export const CommunityPage: React.FC = () => {
                                     {t(`community.${block.key}.text`)}
                                 </p>
                                 <div className="pt-2">
-                                    <button className="border-2 border-sonora-deep text-sonora-deep font-extrabold py-3.5 px-10 rounded-full hover:bg-sonora-deep hover:text-white transition shadow-sm cursor-pointer text-base">
+                                    <Link
+                                        to="/support"
+                                        className="inline-block border-2 border-sonora-deep text-sonora-deep font-extrabold py-3.5 px-10 rounded-full hover:bg-sonora-deep hover:text-white transition shadow-sm cursor-pointer text-base"
+                                    >
                                         {t('community.learnMore')}
-                                    </button>
+                                    </Link>
                                 </div>
                             </div>
                         </div>

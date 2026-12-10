@@ -81,7 +81,7 @@ public class AccountService {
         dto.setId(user.getId());
         dto.setUsername(user.getUsername());
         dto.setEmail(user.getEmail());
-        dto.setImage("/uploads/medium/" + user.getImage());
+        dto.setImage(resolveImage(user.getImage()));
         dto.setRoles(
             user.getRoles().stream()
                 .map(r -> r.getName())
@@ -120,7 +120,7 @@ public class AccountService {
     profile.setId(user.getId());
     profile.setUsername(user.getUsername());
     profile.setEmail(user.getEmail());
-    profile.setImage("/uploads/medium/" + user.getImage());
+    profile.setImage(resolveImage(user.getImage()));
     profile.setRoles(
             user.getRoles().stream()
                     .map(r -> r.getName())
@@ -129,5 +129,16 @@ public class AccountService {
 
     return profile;
 }
+
+    private static String resolveImage(String image) {
+        if (image == null || image.isBlank()) {
+            return null;
+        }
+        if (image.startsWith("http://") || image.startsWith("https://")
+                || image.startsWith("/uploads/")) {
+            return image;
+        }
+        return "/uploads/medium/" + image;
+    }
 
 }

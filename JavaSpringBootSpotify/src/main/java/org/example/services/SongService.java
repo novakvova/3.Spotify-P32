@@ -38,9 +38,25 @@ public class SongService {
     }
 
     public Page<SongItemDto> getSongsPage(int page, int size) {
+        return getSongsPage(page, size, null, null);
+    }
+
+    public Page<SongItemDto> getSongsPage(int page, int size, Long genreId, String name) {
         Pageable pageable = PageRequest.of(page, size);
-        return songRepository.findAll(pageable)
-                .map(this::convertToDto);
+        boolean hasGenre = genreId != null;
+        boolean hasName = name != null && !name.trim().isEmpty();
+
+        Page<Song> songPage;
+        if (hasGenre && hasName) {
+            songPage = songRepository.findByGenreIdAndName(genreId, name.trim(), pageable);
+        } else if (hasGenre) {
+            songPage = songRepository.findByGenreId(genreId, pageable);
+        } else if (hasName) {
+            songPage = songRepository.findByNameContainingIgnoreCase(name.trim(), pageable);
+        } else {
+            songPage = songRepository.findAll(pageable);
+        }
+        return songPage.map(this::convertToDto);
     }
 
     public SongItemDto getSongById(Long id) {

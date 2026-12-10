@@ -5,7 +5,7 @@ import { Footer } from '../components/Footer'
 
 const SUPPORT_ITEMS: { key: 'help' | 'community' | 'contact'; to?: string }[] = [
     { key: 'help', to: '/support' },
-    { key: 'community' },
+    { key: 'community', to: '/community' },
     { key: 'contact', to: '/support' },
 ]
 

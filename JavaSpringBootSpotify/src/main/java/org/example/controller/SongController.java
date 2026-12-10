@@ -42,12 +42,14 @@ public class SongController {
     }
 
     @GetMapping("/page")
-    @Operation(summary = "Get songs with pagination", description = "Retrieve songs with pagination support")
+    @Operation(summary = "Get songs with pagination", description = "Retrieve songs with pagination and optional genre/name filter")
     @ApiResponse(responseCode = "200", description = "Successful retrieval")
     public ResponseEntity<Page<SongItemDto>> getSongsPage(
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-        Page<SongItemDto> songsPage = songService.getSongsPage(page, size);
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(required = false) Long genre,
+            @RequestParam(required = false) String name) {
+        Page<SongItemDto> songsPage = songService.getSongsPage(page, size, genre, name);
         return ResponseEntity.ok(songsPage);
     }
 

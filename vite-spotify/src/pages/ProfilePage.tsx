@@ -5,6 +5,8 @@ import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { logout, selectCurrentUser, selectIsAuthenticated } from '../store/slices/authSlice'
 import { User, Mail, Shield, Camera, Check, AlertCircle, Edit2, X, ArrowLeft, Calendar, LogOut } from 'lucide-react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
+import MediaImage from '../components/MediaImage'
+import { resolveUserAvatarUrl } from '../utils/format'
 
 const GENDER_LABELS: Record<string, string> = {
     MALE: 'Чоловік',
@@ -41,12 +43,23 @@ export default function ProfilePage() {
     const [username, setUsername] = useState(displayUser.username)
     const [email, setEmail] = useState(displayUser.email)
     const [imageFile, setImageFile] = useState<File | null>(null)
+    const [imagePreview, setImagePreview] = useState<string | null>(null)
     const [msg, setMsg] = useState<{ text: string; type: 'success' | 'error' } | null>(null)
 
     useEffect(() => {
         setUsername(profile?.username || currentUser?.username || '')
         setEmail(profile?.email || currentUser?.email || '')
     }, [profile, currentUser])
+
+    useEffect(() => {
+        if (!imageFile) {
+            setImagePreview(null)
+            return
+        }
+        const objectUrl = URL.createObjectURL(imageFile)
+        setImagePreview(objectUrl)
+        return () => URL.revokeObjectURL(objectUrl)
+    }, [imageFile])
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0]
@@ -111,9 +124,16 @@ export default function ProfilePage() {
             {!isEditing ? (
                 <div className="flex flex-col items-center text-center gap-5 p-8 rounded-2xl border border-white/5 shadow-md">
                     <div className="w-28 h-28 relative">
-                        <div className="w-full h-full rounded-full flex items-center justify-center text-4xl font-black text-white bg-sonora-light">
-                            {(displayUser.fullName || displayUser.username || '?')[0]?.toUpperCase() ?? '?'}
-                        </div>
+                        <MediaImage
+                            src={resolveUserAvatarUrl(displayUser.image, 'medium')}
+                            alt={displayUser.fullName || displayUser.username}
+                            className="w-full h-full rounded-full overflow-hidden flex items-center justify-center text-4xl font-black text-white bg-sonora-light"
+                            fallback={
+                                <span>
+                                    {(displayUser.fullName || displayUser.username || '?')[0]?.toUpperCase() ?? '?'}
+                                </span>
+                            }
+                        />
                     </div>
 
                     <div>
@@ -206,9 +226,16 @@ export default function ProfilePage() {
                     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                         <div className="flex flex-col items-center gap-2 mb-2">
                             <div className="relative group w-24 h-24">
-                                <div className="w-full h-full rounded-full flex items-center justify-center text-3xl font-black text-white bg-sonora-light brightness-90 group-hover:brightness-75 transition-all">
-                                    {(displayUser.fullName || username)?.[0]?.toUpperCase() ?? '?'}
-                                </div>
+                                <MediaImage
+                                    src={imagePreview ?? resolveUserAvatarUrl(displayUser.image, 'medium')}
+                                    alt={displayUser.fullName || username}
+                                    className="w-full h-full rounded-full overflow-hidden flex items-center justify-center text-3xl font-black text-white bg-sonora-light brightness-90 group-hover:brightness-75 transition-all"
+                                    fallback={
+                                        <span>
+                                            {(displayUser.fullName || username)?.[0]?.toUpperCase() ?? '?'}
+                                        </span>
+                                    }
+                                />
                                 <label className="absolute inset-0 flex items-center justify-center bg-black/20 rounded-full opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity">
                                     <Camera size={18} className="text-white" />
                                     <input type="file" accept="image/*" onChange={handleImageChange} className="hidden" />

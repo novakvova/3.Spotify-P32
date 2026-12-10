@@ -13,12 +13,41 @@ export function getSongUrl(fileName: string): string {
     return `${env.MP3_URL}/${encodeURIComponent(fileName)}`
 }
 
+const PLACEHOLDER_AVATARS = new Set([
+    'default.jpg',
+    'default.jpeg',
+    'default.png',
+    'default.webp',
+    'default-avatar.png',
+])
+
+export function resolveUserAvatarUrl(
+    image?: string | null,
+    size: 'small' | 'medium' | 'original' = 'small'
+): string | null {
+    if (!image || !image.trim()) return null
+    const trimmed = image.trim()
+    const baseName = trimmed.split('/').pop()?.toLowerCase() ?? trimmed.toLowerCase()
+    if (PLACEHOLDER_AVATARS.has(baseName)) return null
+    if (
+        trimmed.startsWith('http://') ||
+        trimmed.startsWith('https://') ||
+        trimmed.startsWith('blob:') ||
+        trimmed.startsWith('data:')
+    ) {
+        return trimmed
+    }
+    if (trimmed.startsWith('/')) {
+        return `${env.API_URL}${trimmed}`
+    }
+    return `${env.UPLOADS_URL}/${size}/${trimmed}`
+}
+
 export function getAvatarUrl(
     image: string | null,
     size: 'small' | 'medium' | 'original' = 'small'
 ): string {
-    if (!image) return '/default-avatar.png'
-    return `${env.UPLOADS_URL}/${size}/${image}`
+    return resolveUserAvatarUrl(image, size) ?? '/default-avatar.png'
 }
 
 export function getInitial(name: string): string {

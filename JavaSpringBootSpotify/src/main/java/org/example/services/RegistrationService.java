@@ -24,6 +24,7 @@ public class RegistrationService {
     private final IRoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
+    private final UsernameGenerator usernameGenerator;
 
     @Transactional(readOnly = true)
     public boolean isEmailAvailable(String rawEmail) {
@@ -40,7 +41,7 @@ public class RegistrationService {
 
         UserEntity user = new UserEntity();
         user.setEmail(email);
-        user.setUsername(uniqueUsername(email));
+        user.setUsername(usernameGenerator.generateUnique(email));
         user.setPassword(passwordEncoder.encode(request.password()));
         user.setFullName(request.fullName().trim());
         user.setBirthDate(request.birthDate());
@@ -64,18 +65,5 @@ public class RegistrationService {
 
     private String normalize(String email) {
         return email == null ? "" : email.trim().toLowerCase(Locale.ROOT);
-    }
-
-    private String uniqueUsername(String email) {
-        String local = email.substring(0, email.indexOf('@')).replaceAll("[^a-zA-Z0-9._-]", "");
-        if (local.length() < 3) {
-            local = "user" + local;
-        }
-        String candidate = local;
-        int suffix = 1;
-        while (userRepository.existsByUsername(candidate)) {
-            candidate = local + (++suffix);
-        }
-        return candidate;
     }
 }
