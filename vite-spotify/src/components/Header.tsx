@@ -44,23 +44,23 @@ export const Header: React.FC = () => {
     return (
         <header className="w-full relative z-40 bg-sonora-dark">
             <div
-                className={`max-w-7xl mx-auto h-20 flex items-center justify-between gap-6 py-2.5 ${
+                className={`max-w-[1440px] mx-auto h-[75px] flex items-center justify-between gap-6 py-2.5 ${
                     showAdminLink
                         ? 'px-4 sm:px-8 lg:px-10 xl:px-24'
-                        : 'px-4 sm:px-8 lg:px-16 xl:px-40'
+                        : 'px-4 sm:px-8 lg:px-16 xl:pl-[85px] xl:pr-[170px]'
                 }`}
             >
-                <Link to="/player" className="relative shrink-0 w-31 h-5.5 overflow-hidden">
+                <Link to="/player" className="relative shrink-0 w-[115px] h-[25px] overflow-hidden">
                     <img
                         alt="Sonora"
-                        className="absolute max-w-none w-36 h-36 -top-13.5 -left-2.5"
+                        className="absolute max-w-none w-[104.35%] h-[480%] -top-[164.21%] -left-[2.4%]"
                         src={imgLogoSonora042}
                     />
                 </Link>
 
                 <nav
                     className={`hidden lg:flex items-center justify-end xl:justify-center text-white shrink-0 ${
-                        showAdminLink ? 'gap-5 xl:gap-9' : 'gap-6 xl:gap-12'
+                        showAdminLink ? 'gap-5 xl:gap-9' : 'gap-6 xl:gap-[50px]'
                     }`}
                 >
                     <div ref={premiumRef} className="relative shrink-0">
@@ -152,7 +152,7 @@ export const Header: React.FC = () => {
                         onClick={() => dispatch(toggleLanguage())}
                         className="flex flex-col font-normal justify-center shrink-0 text-sm text-right cursor-pointer hover:opacity-80 transition-opacity"
                     >
-                        <span className="leading-5">{t('header.langShort')}</span>
+                        <span className="leading-[22px]">{t('header.langShort')}</span>
                     </button>
                 </nav>
 

@@ -17,6 +17,10 @@ const en = {
         mobileApp: 'Mobile App',
         importMusic: 'Import your music',
         plans: 'Plans',
+        copyright: '© 2026 Sonora',
+        terms: 'Terms of use',
+        privacy: 'Privacy policy',
+        cookies: 'Cookies',
     },
     header: {
         profile: 'Profile',
@@ -441,6 +445,8 @@ const en = {
             },
         ],
         photoTitle: 'On the same wavelength with friends',
+        photoText: 'Discover new artists, create your own playlists and share favorite tracks with friends',
+        startListening: 'Start listening',
         faqQuestions: [
             'How do I create a playlist?',
             'How do I turn on Data Saver?',

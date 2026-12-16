@@ -36,7 +36,7 @@ export default function HomePage() {
     return (
         <div className="bg-white min-h-screen w-full overflow-x-hidden font-inter text-sonora-dark">
             <Header />
-            <section className="relative w-full h-96 md:h-128 mx-auto overflow-hidden flex items-end justify-center pb-16 md:pb-24">
+            <section className="relative w-full h-96 md:h-[525px] mx-auto overflow-hidden flex items-end justify-center pb-16 md:pb-[75px]">
                 <div className="absolute inset-0">
                     <img
                         alt=""
@@ -45,14 +45,14 @@ export default function HomePage() {
                     />
                 </div>
 
-                <div className="relative z-10 max-w-6xl mx-auto px-4 flex flex-col gap-8 md:gap-11 items-center w-full">
-                    <div className="flex flex-col font-extrabold justify-center text-3xl sm:text-4xl text-center text-white">
-                        <p className="leading-tight">{t('home.heroTitle')}</p>
+                <div className="relative z-10 max-w-[1100px] mx-auto px-4 flex flex-col gap-8 md:gap-[33px] items-center w-full">
+                    <div className="flex flex-col font-extrabold justify-center text-3xl sm:text-[40px] text-center text-white">
+                        <p className="leading-tight sm:leading-[55px]">{t('home.heroTitle')}</p>
                     </div>
 
                     <Link
                         to={ctaTarget}
-                        className="bg-white text-sonora-dark max-w-xs h-12 flex items-center justify-center px-8 py-3.5 rounded-full shrink-0 w-full cursor-pointer hover:scale-105 transition-transform"
+                        className="bg-white text-sonora-dark max-w-[300px] h-[50px] flex items-center justify-center px-[33px] rounded-[35px] shrink-0 w-full cursor-pointer hover:scale-105 transition-transform"
                     >
                         <span className="font-bold text-base leading-none text-center whitespace-nowrap">
                             {ctaText}
@@ -96,17 +96,26 @@ export default function HomePage() {
             </section>
 
             <section className="w-full bg-sonora-dark">
-                <div className="relative w-full max-w-7xl h-96 md:h-112 mx-auto overflow-hidden flex flex-col items-center">
-                    <div className="relative z-10 pt-8 sm:pt-12 md:pt-16 px-4 max-w-6xl mx-auto flex flex-col font-extrabold justify-center text-2xl sm:text-3xl md:text-4xl text-center text-white w-full">
-                        <p className="leading-tight">{t('home.photoTitle')}</p>
+                <div className="relative w-full max-w-[1440px] min-h-[450px] mx-auto overflow-hidden flex flex-col lg:flex-row items-center lg:items-start px-4 sm:px-8 lg:px-16 xl:px-[170px] pt-14 lg:pt-[110px]">
+                    <div className="relative z-10 flex flex-col gap-8 lg:gap-[50px] items-center lg:items-start text-center lg:text-left text-white w-full lg:w-[559px] shrink-0">
+                        <p className="font-extrabold text-3xl md:text-[40px] leading-tight md:leading-[55px] lg:h-[30px] lg:flex lg:items-center">
+                            {t('home.photoTitle')}
+                        </p>
+                        <p className="font-bold text-lg md:text-xl leading-[35px] lg:h-[50px] lg:flex lg:items-center">
+                            {t('home.photoText')}
+                        </p>
+                        <Link
+                            to={isAuthenticated ? '/songs' : '/register'}
+                            className="bg-white text-sonora-dark w-full max-w-[300px] h-[50px] flex items-center justify-center px-8 rounded-full cursor-pointer hover:scale-105 transition-transform"
+                        >
+                            <span className="font-bold text-base leading-none whitespace-nowrap">
+                                {t('home.startListening')}
+                            </span>
+                        </Link>
                     </div>
 
-                    <div className="absolute inset-x-0 bottom-0 flex justify-center items-end pointer-events-none">
-                        <img
-                            alt=""
-                            className="w-5/6 max-w-4xl h-auto object-contain object-bottom block"
-                            src={imgPhoto2}
-                        />
+                    <div className="relative lg:absolute lg:left-[40%] lg:bottom-0 w-full lg:w-[68%] mt-10 lg:mt-0 pointer-events-none">
+                        <img alt="" className="block w-full h-auto" src={imgPhoto2} />
                     </div>
                 </div>
             </section>
@@ -155,6 +164,7 @@ export default function HomePage() {
                                 className="w-full h-full object-cover"
                                 src={imgFrame11}
                             />
+                            <div className="absolute inset-0 bg-sonora-dark/20" />
                         </div>
 
                         <div className="max-w-6xl flex flex-col font-extrabold justify-center relative z-10 shrink-0 text-3xl sm:text-4xl text-center text-white w-full">
@@ -172,7 +182,7 @@ export default function HomePage() {
                     </div>
                 </div>
             </section>
-            <Footer />
+            <Footer flush />
         </div>
     )
 }
